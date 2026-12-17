@@ -1,5 +1,14 @@
 # FreshCheck — Versi Offline Tanpa Server
 
+## Versi online (GitHub Pages) — tinggal buka link, tanpa server sama sekali
+
+**https://nadineparamita-14.github.io/FreshCheck/**
+
+Repo publik: `github.com/NadineParamita-14/FreshCheck` (branch `main`, Pages: Deploy
+from branch). Isi folder ini = isi situs. Setelah mengubah file di folder ini:
+`git add -A && git commit -m "..." && git push` → situs otomatis ikut ter-update
+(build 1–3 menit). Catatan: repo publik, jadi bobot model dapat dilihat siapa pun.
+
 ## Cara pakai (3 detik)
 
 1. Buka folder `freshcheck_offline/`
@@ -38,12 +47,14 @@ Kecepatan inferensi browser (WebGL): ±42–62 ms/gambar.
 
 ## Webcam — catatan penting
 
-- **Webcam laptop tidak aktif di versi offline** (`file://` bukan secure context; `getUserMedia`
-  dilarang browser). Tombolnya ada tapi akan menampilkan galat.
+- **Di versi online (GitHub Pages): webcam laptop AKTIF.** Situs disajikan lewat HTTPS,
+  jadi `getUserMedia` diizinkan browser (sama seperti versi Flask). Coba sekali untuk demo.
+- **Di versi offline (`file://`): webcam laptop tidak aktif** (bukan secure context;
+  `getUserMedia` dilarang browser). Tombolnya ada tapi akan menampilkan galat.
 - Di versi offline gunakan **📷 Ambil Foto (Kamera HP)** (tombol unggah `capture=environment`,
   langsung buka kamera) atau **📁 Pilih Berkas** — keduanya berfungsi penuh.
-- Webcam laptop live tetap tersedia di **versi Flask** (`freshcheck_web/jalankan_web.bat`,
-  `http://127.0.0.1:5000`) — dua versi bisa dipakai bergantian.
+- Webcam laptop live juga tersedia di **versi Flask** (`freshcheck_web/jalankan_web.bat`,
+  `http://127.0.0.1:5000`).
 
 ## Bila perlu membangun ulang (jarang)
 
