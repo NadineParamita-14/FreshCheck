@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>FreshCheck — Gate Verifikasi Browser (261 gambar resmi)</title>
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; background: #0e2318; color: #eaf5ee; padding: 24px; }
+    h1 { font-size: 20px; } pre { background: #14301f; padding: 14px; border-radius: 8px; white-space: pre-wrap; font-size: 13px; }
+    .ok { color: #7fe39d; } .bad { color: #ff9b9b; }
+    table { border-collapse: collapse; margin-top: 12px; } td, th { border: 1px solid #2c5a3f; padding: 4px 10px; font-size: 13px; }
+  </style>
+</head>
+<body>
+  <h1>🍎 Gate Verifikasi FreshCheck Offline — 261 gambar test resmi</h1>
+  <pre id="log">Memuat…</pre>
+  <div id="tabel"></div>
+
+<script src="lib/tf.min.js"></script>
+<script src="model_tl.js"></script>
+<script src="model_vit.js"></script>
+<script src="data_verifikasi.js"></script>
+<script>
+/* Jalur identik dengan app_offline.js: decode browser → canvas 224 → RGB 0-255 → model. */
+function base64KeUint8(b64) {
+  const bin = atob(b64);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return bytes;
+}
+class BundleHandler {
+  constructor(bundle) { this.bundle = bundle; }
+  async load() {
+    const json = this.bundle.json;
+    const weightSpecs = [];
+    for (const entry of json.weightsManifest) for (const w of entry.weights) weightSpecs.push(w);
+    let total = 0; const parts = [];
+    for (const b64 of this.bundle.shards) { const u8 = base64KeUint8(b64); parts.push(u8); total += u8.length; }
+    const weightData = new Uint8Array(total);
+    let off = 0; for (const p of parts) { weightData.set(p, off); off += p.length; }
+    return { modelTopology: json.modelTopology, weightSpecs, weightData };
+  }
+}
+
+const canvas = document.createElement('canvas');
+canvas.width = 224; canvas.height = 224;
+const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+async function probaDariB64(b64) {
+  const u8 = base64KeUint8(b64);
+  const blob = new Blob([u8]);
+  const bitmap = await createImageBitmap(blob);
+  ctx.drawImage(bitmap, 0, 0, 224, 224);
+  bitmap.close();
+  const rgba = ctx.getImageData(0, 0, 224, 224).data;
+  const n = 224 * 224;
+  const rgb = new Float32Array(n * 3);
+  for (let i = 0; i < n; i++) {
+    rgb[3 * i] = rgba[4 * i];
+    rgb[3 * i + 1] = rgba[4 * i + 1];
+    rgb[3 * i + 2] = rgba[4 * i + 2];
+  }
+  const input = tf.tensor4d(rgb, [1, 224, 224, 3], 'float32');
+  try {
+    const out = model.predict(input);
+    const p = Array.from(await out.data());
+    out.dispose();
+    return p;
+  } finally { input.dispose(); }
+}
+
+const logEl = document.getElementById('log');
+let model = null;
+const log = (s) => { logEl.textContent += s + '\n'; };
+
+async function evaluasiModel(nama, kunci, muat) {
+  model = await muat;
+  const g = window.FC_GATE.gambar;
+  let benar = 0, mismArgmax = 0, maksDiff = 0, jumlahDiff = 0;
+  const beda = [];
+  const t0 = performance.now();
+  for (let i = 0; i < g.length; i++) {
+    const item = g[i];
+    const p = await probaDariB64(item.b64);
+    const pred = p.indexOf(Math.max(...p)) === 1 ? 1 : 0;
+    const ref = item[kunci];
+    const d0 = Math.abs(p[0] - ref[0]), d1 = Math.abs(p[1] - ref[1]);
+    maksDiff = Math.max(maksDiff, d0, d1);
+    jumlahDiff += (d0 + d1) / 2;
+    if (pred !== item.label) beda.push(`${item.nama} (label=${item.label}, pred=${pred}, proba=${p[1].toFixed(3)})`);
+    const idxRef = ref[1] > ref[0] ? 1 : 0;
+    if (pred !== idxRef) mismArgmax++;
+    if (pred === item.label) benar++;
+    if ((i + 1) % 60 === 0) log(`  ${nama}: ${i + 1}/${g.length} …`);
+  }
+  const dt = performance.now() - t0;
+  model = null;
+  return {
+    nama, akurasi: benar / g.length, benar,
+    selisih_maks: maksDiff, selisih_rata: jumlahDiff / g.length,
+    beda_argmax_vs_ref: mismArgmax, waktu_detik: dt / 1000, daftar_salah: beda,
+  };
+}
+
+(async () => {
+  try {
+    logEl.textContent = '';
+    log('Memuat model TL…');
+    const hTL = new BundleHandler(window.FC_TL);
+    log('Memuat model ViT…');
+    const hVit = new BundleHandler(window.FC_VIT);
+    log('Data gate: ' + window.FC_GATE.n + ' gambar. Backend: ' + tf.getBackend());
+
+    const rTL = await evaluasiModel('TL MobileNetV2', 'ref_tl', tf.loadGraphModel(hTL));
+    log('TL selesai.');
+    const rVit = await evaluasiModel('ViT dari nol', 'ref_vit', tf.loadGraphModel(hVit));
+    log('ViT selesai.');
+
+    const hasil = { n: window.FC_GATE.n, backend: tf.getBackend(), tl: rTL, vit: rVit };
+    window.__hasil_gate = hasil;
+
+    const fmt = (x) => x.toFixed(4).replace('.', ',');
+    log('');
+    log('=========== RINGKASAN GATE BROWSER ===========');
+    for (const r of [rTL, rVit]) {
+      log(`${r.nama}: akurasi ${fmt(r.akurasi)} (${r.benar}/${window.FC_GATE.n}) · ` +
+          `selisih proba vs SavedModel: maks ${r.selisih_maks.toExponential(2)}, rata ${fmt(r.selisih_rata)} · ` +
+          `beda argmax ${r.beda_argmax_vs_ref} · ${r.waktu_detik.toFixed(0)} s (${(r.waktu_detik / window.FC_GATE.n * 1000).toFixed(0)} ms/gambar)`);
+    }
+    log('');
+    log('Daftar salah TL:');
+    rTL.daftar_salah.forEach((s) => log('  ✗ ' + s));
+    log('Daftar salah ViT:');
+    rVit.daftar_salah.forEach((s) => log('  ✗ ' + s));
+
+    const lulus = rTL.akurasi >= 0.90 && rVit.akurasi >= 0.90;
+    const p = document.createElement('h1');
+    p.textContent = lulus ? 'GATE SELESAI ✓' : 'GATE GAGAL ✗';
+    p.className = lulus ? 'ok' : 'bad';
+    document.getElementById('tabel').append(p);
+    log(lulus ? 'GATE SELESAI ✓ (akurasi kedua model ≥ 90%)' : 'GATE GAGAL ✗');
+  } catch (err) {
+    log('GAGAL: ' + (err && err.stack ? err.stack : err.message));
+    window.__hasil_gate = { galat: String(err && err.message || err) };
+  }
+})();
+</script>
+</body>
+</html>
