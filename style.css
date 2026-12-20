@@ -55,12 +55,11 @@ code {
   font-size: 0.9em;
 }
 .h2-emoji, .h3-emoji, .emoji-model, .tab-emoji { flex: none; }
+/* icon buah (SVG Fluent Emoji) menggantikan emoji teks — ukur pakai width/height */
+img.h2-emoji, img.h3-emoji { width: 1.25em; height: 1.25em; }
 
 /* ---------------- hero (kepala bertema buah, kuning matahari) ---------------- */
 .kepala { padding: 1rem 1rem 0; }
-@media (min-width: 720px) {
-  .kepala, .navigasi { padding-left: max(1rem, calc((100% - 1100px) / 2 + 1rem)); padding-right: max(1rem, calc((100% - 1100px) / 2 + 1rem)); }
-}
 
 .hero {
   position: relative;
@@ -113,31 +112,27 @@ code {
 .chip-utama { background: #ffffff; }
 .chip-redup { background: transparent; border-style: dashed; color: rgba(92, 46, 0, 0.75); }
 
-/* buah mengapung di hero — besar, ceria, goyang */
+/* buah mengapung di hero — hanya 4 kelas dataset, di empat penjuru */
 .hero-buah { position: absolute; inset: 0; pointer-events: none; user-select: none; }
 .buah {
   position: absolute;
-  display: inline-block;
-  line-height: 1;
+  height: auto;
   filter: saturate(1.15) drop-shadow(0 3px 4px rgba(120, 60, 0, 0.25));
   animation: apung 6s ease-in-out infinite alternate;
   will-change: transform;
 }
-.b1 { left: 3%;  top: 12%;    font-size: 3rem;  opacity: 0.75; animation-duration: 8s; }
-.b2 { left: 15%; bottom: 8%;  font-size: 2.3rem; opacity: 0.6;  animation-delay: -2s; }
-.b3 { left: 31%; top: 8%;     font-size: 1.9rem; opacity: 0.5;  animation-delay: -4s; }
-.b4 { right: 31%; bottom: 12%; font-size: 2.5rem; opacity: 0.6; animation-delay: -1s; }
-.b5 { right: 14%; top: 10%;   font-size: 3.1rem; opacity: 0.72; animation-delay: -3s; }
-.b6 { right: 4%; bottom: 20%; font-size: 2.2rem; opacity: 0.55; animation-delay: -5s; }
-.b7 { right: 44%; top: 38%;   font-size: 1.5rem; opacity: 0.4;  animation-delay: -6s; }
+.b1 { left: 26%;  top: 10%;   width: 2.8rem; opacity: 0.85; animation-duration: 8s; }
+.b2 { left: 15%;  bottom: 8%; width: 2.3rem; opacity: 0.7;  animation-delay: -2s; }
+.b3 { right: 14%; top: 10%;   width: 2.6rem; opacity: 0.8;  animation-delay: -4s; }
+.b4 { right: 4%;  bottom: 18%; width: 2.1rem; opacity: 0.7;  animation-delay: -1s; }
 @keyframes apung {
   0% { transform: translateY(-8px) rotate(-9deg); }
   50% { transform: translateY(2px) rotate(3deg) scale(1.05); }
   100% { transform: translateY(9px) rotate(9deg); }
 }
 @media (max-width: 719px) {
-  .b5, .b6, .b7 { display: none; }
-  .b1 { font-size: 2.3rem; } .b4 { font-size: 1.9rem; }
+  .b1, .b4 { display: none; }  /* di layar sempit cukup pisang + jeruk, hindari menabrak judul */
+  .b3 { width: 2rem; }
 }
 
 /* ---------------- navigasi tab (pil warna-warni) ---------------- */
@@ -182,6 +177,15 @@ code {
   background: linear-gradient(180deg, #f783ac, #e64980);
   border-color: #c2255c;
   box-shadow: 0 6px 16px -6px rgba(230, 73, 128, 0.65);
+}
+
+/* perataan tengah dipasang SETELAH aturan dasar (shorthand padding .navigasi
+   di atas menimpa longhand bila media query ini ditulis lebih dulu) */
+@media (min-width: 720px) {
+  .kepala, .navigasi {
+    padding-left: max(1rem, calc((100% - 1100px) / 2 + 1rem));
+    padding-right: max(1rem, calc((100% - 1100px) / 2 + 1rem));
+  }
 }
 
 main {
@@ -244,6 +248,7 @@ main {
 .langkah-item:nth-child(1) .langkah-no { background: var(--oranye); }
 .langkah-item:nth-child(3) .langkah-no { background: var(--aksen); }
 .langkah-item:nth-child(5) .langkah-no { background: var(--pink); }
+.langkah-buah { width: 1.15rem; height: 1.15rem; }
 .langkah-panah { color: var(--teks-redup); font-weight: 700; }
 @media (max-width: 560px) { .langkah-panah { display: none; } }
 
@@ -269,17 +274,18 @@ main {
   color: var(--aksen-tua);
   transform: scale(1.01);
 }
-.dropzone-buah { display: flex; gap: 0.6rem; font-size: 2.7rem; line-height: 1; }
-.dropzone-buah span {
+.dropzone-buah { display: flex; gap: 0.6rem; line-height: 1; }
+.dropzone-buah img {
   display: inline-block;
+  width: 2.7rem; height: 2.7rem;
   transition: transform 0.18s ease;
   filter: drop-shadow(0 3px 3px rgba(150, 90, 0, 0.2));
 }
-.dropzone-buah span:nth-child(2) { transition-delay: 0.04s; }
-.dropzone-buah span:nth-child(3) { transition-delay: 0.08s; }
-.dropzone-buah span:nth-child(4) { transition-delay: 0.12s; }
-.dropzone:hover .dropzone-buah span,
-.dropzone.drag-aktif .dropzone-buah span {
+.dropzone-buah img:nth-child(2) { transition-delay: 0.04s; }
+.dropzone-buah img:nth-child(3) { transition-delay: 0.08s; }
+.dropzone-buah img:nth-child(4) { transition-delay: 0.12s; }
+.dropzone:hover .dropzone-buah img,
+.dropzone.drag-aktif .dropzone-buah img {
   transform: translateY(-6px) rotate(-9deg) scale(1.18);
 }
 .dropzone-teks { font-size: 0.97rem; font-weight: 600; }
@@ -409,6 +415,7 @@ main {
   line-height: 1;
   animation: muncul 0.55s cubic-bezier(0.2, 1.4, 0.4, 1) both;
 }
+.emoji-putusan img { width: 3.6rem; height: 3.6rem; vertical-align: -0.15rem; }
 .putusan .label-putusan {
   font-size: 2rem;
   font-weight: 800;
@@ -603,7 +610,8 @@ main {
   font-size: 0.8rem;
   padding: 1.2rem 1rem 1.4rem;
 }
-.kaki-buah { font-size: 1.3rem; letter-spacing: 0.4rem; }
+.kaki-buah { display: inline-flex; align-items: center; gap: 0.4rem; }
+.kaki-buah img { width: 1.3rem; height: 1.3rem; }
 .kaki::before {
   content: "";
   display: block;

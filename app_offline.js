@@ -343,7 +343,11 @@ function renderHasil(data) {
   const emoji = document.createElement('span');
   emoji.className = 'emoji-putusan';
   emoji.setAttribute('aria-hidden', 'true');
-  emoji.textContent = utama.label === 'segar' ? '🍏 😋' : '🍎 🤢';
+  // icon buah dari kelas dataset (apel) + wajah reaksi sebagai pembeda segar/busuk
+  const ikonBuah = document.createElement('img');
+  ikonBuah.src = 'icons/apple.svg';
+  ikonBuah.alt = '';
+  emoji.append(ikonBuah, ` ${utama.label === 'segar' ? '😋' : '🤢'}`);
   const label = document.createElement('span');
   label.className = 'label-putusan';
   label.textContent = utama.label === 'segar' ? 'SEGAR ✓' : 'BUSUK ✗';

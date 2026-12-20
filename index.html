@@ -6,21 +6,18 @@
   <meta name="description" content="FreshCheck — klasifikasi kesegaran buah (segar/busuk) dengan deep learning, dijalankan sepenuhnya di browser tanpa server.">
   <title>FreshCheck — Klasifikasi Kesegaran Buah (Offline)</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='20' font-size='20'>🍎</text></svg>">
+  <link rel="icon" href="icons/apple.svg">
 </head>
 <body>
 
 <header class="kepala">
   <div class="hero">
-    <!-- buah dekoratif mengapung (murni hiasan) -->
+    <!-- buah dekoratif mengapung (murni hiasan) — hanya 4 kelas dataset -->
     <div class="hero-buah" aria-hidden="true">
-      <span class="buah b1">🍎</span>
-      <span class="buah b2">🍌</span>
-      <span class="buah b3">🍊</span>
-      <span class="buah b4">🍅</span>
-      <span class="buah b5">🍏</span>
-      <span class="buah b6">🍇</span>
-      <span class="buah b7">🍓</span>
+      <img class="buah b1" src="icons/apple.svg" alt="">
+      <img class="buah b2" src="icons/banana.svg" alt="">
+      <img class="buah b3" src="icons/orange.svg" alt="">
+      <img class="buah b4" src="icons/tomato.svg" alt="">
     </div>
     <div class="hero-isi">
       <div class="merek">
@@ -56,7 +53,7 @@
   <section id="tab-prediksi" role="tabpanel" aria-labelledby="tab-tombol-prediksi">
 
     <div class="kartu">
-      <h2><span class="h2-emoji" aria-hidden="true">🍎</span>Unggah foto buah</h2>
+      <h2><img class="h2-emoji" src="icons/apple.svg" alt="" aria-hidden="true">Unggah foto buah</h2>
       <p class="petunjuk">Ambil atau pilih satu foto buah, lalu tekan <strong>Periksa Kesegaran</strong>.
         Seluruh proses berjalan di browser ini — foto tidak dikirim ke internet, tidak ada server yang diperlukan.</p>
 
@@ -67,13 +64,13 @@
         <span class="langkah-panah">→</span>
         <span class="langkah-item"><span class="langkah-no">2</span>🧠 AI menganalisis</span>
         <span class="langkah-panah">→</span>
-        <span class="langkah-item"><span class="langkah-no">3</span>🍏 Hasil: segar / busuk</span>
+        <span class="langkah-item"><span class="langkah-no">3</span><img class="langkah-buah" src="icons/apple.svg" alt="">Hasil: segar / busuk</span>
       </div>
 
       <label class="dropzone" id="dropzone" for="input-file" tabindex="0"
              aria-label="Klik atau seret berkas gambar ke sini">
         <span class="dropzone-buah" aria-hidden="true">
-          <span>🍎</span><span>🍊</span><span>🍌</span><span>🍅</span>
+          <img src="icons/apple.svg" alt=""><img src="icons/orange.svg" alt=""><img src="icons/banana.svg" alt=""><img src="icons/tomato.svg" alt="">
         </span>
         <span class="dropzone-teks"><strong>Klik untuk memilih berkas</strong> atau seret &amp; lepas gambar ke sini</span>
         <span class="dropzone-format">JPG · PNG · BMP · WEBP — maks 8 MB</span>
@@ -240,7 +237,7 @@
 </main>
 
 <footer class="kaki">
-  <span class="kaki-buah" aria-hidden="true">🍎 🍊 🍌 🍅</span><br>
+  <span class="kaki-buah" aria-hidden="true"><img src="icons/apple.svg" alt=""><img src="icons/orange.svg" alt=""><img src="icons/banana.svg" alt=""><img src="icons/tomato.svg" alt=""></span><br>
   FreshCheck — versi offline tanpa server · TensorFlow.js di browser (model dikonversi dari bobot notebook, terverifikasi identik)
 </footer>
 
