@@ -323,6 +323,24 @@ tombolPeriksa.addEventListener('click', async () => {
   }
 });
 
+/* saran konsumsi: aturan umum dari tingkat keyakinan model.
+   Ini heuristik di lapisan UI, bukan prediksi usia simpan yang sebenarnya. */
+function saranKonsumsi(label, keyakinan) {
+  if (label !== 'segar') {
+    return 'Buah tidak layak dikonsumsi. Segera pisahkan dari buah lain agar buah di sekitarnya tidak ikut cepat busuk.';
+  }
+  if (keyakinan >= 0.97) {
+    return 'Kondisi sangat segar, perkiraan masih layak beberapa hari ke depan. Simpan di tempat sejuk dan kering agar tidak cepat turun kualitasnya.';
+  }
+  if (keyakinan >= 0.90) {
+    return 'Masih layak dikonsumsi. Sebaiknya dimakan dalam satu sampai dua hari, atau disimpan di kulkas.';
+  }
+  if (keyakinan >= 0.75) {
+    return 'Sudah mulai meragukan. Periksa dulu tekstur, warna, dan baunya, lalu konsumsi sesegera mungkin.';
+  }
+  return 'Prediksi segar tetapi keyakinan rendah, kondisi buah kemungkinan sudah menurun. Sebaiknya dikonsumsi hari ini juga.';
+}
+
 function renderHasil(data) {
   const hasil = data.hasil;
   const utama = hasil.tl; // model utama selalu jadi putusan kepala
@@ -343,7 +361,12 @@ function renderHasil(data) {
   const sub = document.createElement('div');
   sub.className = 'sub-putusan';
   sub.textContent = `Keyakinan ${formatPersen(utama.keyakinan)}`;
-  putusan.append(emoji, label, sub);
+  const saran = document.createElement('div');
+  saran.className = 'saran-putusan';
+  const saranJudul = document.createElement('strong');
+  saranJudul.textContent = 'Saran: ';
+  saran.append(saranJudul, saranKonsumsi(utama.label, utama.keyakinan));
+  putusan.append(emoji, label, sub, saran);
 
   hasilEl.append(putusan);
 

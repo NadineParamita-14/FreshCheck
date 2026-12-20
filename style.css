@@ -415,6 +415,15 @@ main {
 .putusan.segar .label-putusan { color: var(--segar); }
 .putusan.busuk .label-putusan { color: var(--busuk); }
 .putusan .sub-putusan { color: var(--teks-redup); font-size: 0.9rem; margin-top: 0.3rem; }
+.saran-putusan {
+  margin-top: 0.6rem;
+  background: rgba(255, 255, 255, 0.75);
+  border-radius: 12px;
+  padding: 0.55rem 0.95rem;
+  font-size: 0.92rem;
+  max-width: 560px;
+  text-align: left;
+}
 @keyframes muncul {
   0%   { transform: scale(0.3) rotate(-18deg); opacity: 0; }
   70%  { transform: scale(1.18) rotate(5deg); opacity: 1; }
