@@ -54,7 +54,7 @@ code {
   border-radius: 6px;
   font-size: 0.9em;
 }
-.h2-emoji, .h3-emoji, .emoji-model, .tab-emoji { flex: none; }
+.h2-emoji, .h3-emoji { flex: none; }
 /* icon buah (SVG Fluent Emoji) menggantikan emoji teks — ukur pakai width/height */
 img.h2-emoji, img.h3-emoji { width: 1.25em; height: 1.25em; }
 
@@ -110,7 +110,6 @@ img.h2-emoji, img.h3-emoji { width: 1.25em; height: 1.25em; }
   box-shadow: 0 3px 0 rgba(150, 75, 0, 0.18);
 }
 .chip-utama { background: #ffffff; }
-.chip-redup { background: transparent; border-style: dashed; color: rgba(92, 46, 0, 0.75); }
 
 /* buah mengapung di hero — hanya 4 kelas dataset, di empat penjuru */
 .hero-buah { position: absolute; inset: 0; pointer-events: none; user-select: none; }
@@ -172,11 +171,6 @@ img.h2-emoji, img.h3-emoji { width: 1.25em; height: 1.25em; }
   background: linear-gradient(180deg, #ffa94d, #ff922b);
   border-color: #e8590c;
   box-shadow: 0 6px 16px -6px rgba(232, 89, 12, 0.65);
-}
-.navigasi [role="tab"]:nth-child(3)[aria-selected="true"] {
-  background: linear-gradient(180deg, #f783ac, #e64980);
-  border-color: #c2255c;
-  box-shadow: 0 6px 16px -6px rgba(230, 73, 128, 0.65);
 }
 
 /* perataan tengah dipasang SETELAH aturan dasar (shorthand padding .navigasi
@@ -463,20 +457,7 @@ main {
 .kartu-model h4 {
   margin: 0 0 0.5rem;
   font-size: 0.95rem;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 0.5rem;
 }
-.tag-banding {
-  font-size: 0.7rem;
-  font-weight: 800;
-  padding: 0.16rem 0.6rem;
-  border-radius: 999px;
-  background: var(--aksen);
-  color: #ffffff;
-}
-.tag-vit { background: var(--ungu); color: #ffffff; }
 
 .bar-grup { margin: 0.45rem 0; }
 .bar-atas {
@@ -500,82 +481,7 @@ main {
 
 .baris-waktu { font-size: 0.8rem; color: var(--teks-redup); margin-top: 0.5rem; }
 
-.badge-kesepakatan {
-  grid-column: 1 / -1;
-  text-align: center;
-  font-size: 0.88rem;
-  font-weight: 700;
-  padding: 0.6rem;
-  border-radius: 12px;
-  border: 2px dashed transparent;
-}
-.badge-kesepakatan.setuju { background: var(--segar-lembut); color: var(--segar); border-color: var(--segar); }
-.badge-kesepakatan.beda { background: var(--busuk-lembut); color: var(--busuk); border-color: var(--busuk); }
-
-/* ---------------- tab perbandingan ---------------- */
-.gulir-x { overflow-x: auto; margin-top: 0.6rem; }
-
-.tabel-banding {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  font-size: 0.88rem;
-  min-width: 640px;
-}
-.tabel-banding th, .tabel-banding td {
-  padding: 0.55rem 0.7rem;
-  border-bottom: 2px solid var(--kuning-lembut);
-  text-align: left;
-}
-.tabel-banding thead th {
-  font-size: 0.76rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: #5c2e00;
-  background: var(--kuning-lembut);
-  border-bottom: none;
-}
-.tabel-banding thead th:first-child { border-radius: 12px 0 0 0; }
-.tabel-banding thead th:last-child { border-radius: 0 12px 0 0; }
-.tabel-banding tbody th { font-weight: 700; }
-.tabel-banding small { color: var(--teks-redup); font-weight: 400; }
-.tabel-banding tbody tr:not(.baris-terbaik):hover { background: var(--kuning-lembut); }
-.baris-terbaik { background: var(--segar-lembut); }
-.baris-terbaik td { color: var(--aksen-tua); }
-
-.chart { margin-top: 0.4rem; }
-.baris-chart {
-  display: grid;
-  grid-template-columns: 138px 1fr;
-  align-items: center;
-  gap: 0.6rem;
-  margin: 0.5rem 0;
-}
-.label-chart { font-size: 0.84rem; color: var(--teks); font-weight: 600; }
-.rel-chart { background: var(--kuning-lembut); border-radius: 10px; }
-.isi-chart {
-  min-width: 3.6em;
-  background: linear-gradient(90deg, #ffd43b, #fcc419); /* kuning: baseline */
-  color: #5c2e00;
-  font-size: 0.78rem;
-  font-weight: 800;
-  padding: 0.3rem 0.55rem;
-  border-radius: 10px;
-  text-align: right;
-}
-.baris-chart:nth-child(2) .isi-chart { background: linear-gradient(90deg, #ffa94d, #ff922b); color: #5c2e00; } /* oranye: CNN + Aug */
-.isi-chart-utama { background: linear-gradient(90deg, #69db7c, #37b24d) !important; color: #ffffff !important; }  /* hijau: TL pemenang */
-.isi-chart-vit { background: linear-gradient(90deg, #b197fc, #845ef7) !important; color: #ffffff !important; }   /* ungu: ViT */
-
-.kotak-kesimpulan {
-  margin-top: 1.2rem;
-  border: 3px solid var(--aksen);
-  background: var(--aksen-lembut);
-  border-radius: 18px;
-  padding: 1rem 1.1rem;
-}
-.kotak-kesimpulan h3 { margin-top: 0; color: var(--aksen-tua); }
-.nuansa { font-size: 0.9rem; color: var(--teks); }
+/* ---------------- catatan kaki hasil ---------------- */
 .catatan-kaki { font-size: 0.78rem; color: var(--teks-redup); margin-top: 0.9rem; }
 
 /* ---------------- tab tentang (tiap blok warna sendiri) ---------------- */

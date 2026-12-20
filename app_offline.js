@@ -1,6 +1,6 @@
-/* app_offline.js — FreshCheck versi TANPA SERVER.
-   Model TF.js dimuat dari bundle JS (model_tl.js / model_vit.js) lewat IOHandler
-   kustom, lalu inferensi dijalankan sepenuhnya di browser. Tidak ada fetch() —
+/* app_offline.js: FreshCheck versi TANPA SERVER.
+   Model TF.js dimuat dari bundle JS (model_tl.js) lewat IOHandler
+   kustom, lalu inferensi dijalankan sepenuhnya di browser. Tidak ada fetch():
    halaman berfungsi saat dibuka lewat file:// (fetch ke berkas lokal dilarang
    browser, <script> tidak). */
 
@@ -28,7 +28,7 @@ function base64KeUint8(b64) {
 }
 
 /* IOHandler kustom: menggantikan fetch() model.json + shard .bin.
-   Shard tersimpan dalam urutan flatten(weightsManifest[].paths) — persis
+   Shard tersimpan dalam urutan flatten(weightsManifest[].paths), persis
    yang dirakit buat_tfjs_offline.py. */
 class BundleHandler {
   constructor(bundle) { this.bundle = bundle; }
@@ -59,8 +59,7 @@ class BundleHandler {
   }
 }
 
-let modelTL = null;   // Transfer Learning MobileNetV2 — model utama
-let modelViT = null;  // Vision Transformer dari nol — mode banding
+let modelTL = null;   // Transfer Learning MobileNetV2, satu-satunya model di aplikasi
 
 const statusModelEl = $('status-model');
 
@@ -74,21 +73,17 @@ async function panaskan(model) {
 
 async function muatSemuaModel() {
   try {
-    if (!window.FC_TL || !window.FC_VIT) {
-      throw new Error('bundle model tidak ditemukan — pastikan model_tl.js dan model_vit.js ada di folder yang sama.');
+    if (!window.FC_TL) {
+      throw new Error('bundle model tidak ditemukan, pastikan model_tl.js ada di folder yang sama.');
     }
-    statusModelEl.textContent = '⏳ Memuat model utama Transfer Learning MobileNetV2…';
+    statusModelEl.textContent = 'Memuat model…';
     modelTL = await tf.loadGraphModel(new BundleHandler(window.FC_TL));
     await panaskan(modelTL);
 
-    statusModelEl.textContent = '⏳ Memuat model ViT (mode banding)…';
-    modelViT = await tf.loadGraphModel(new BundleHandler(window.FC_VIT));
-    await panaskan(modelViT);
-
     statusModelEl.textContent =
-      `✅ Kedua model siap — inferensi berjalan di browser ini (backend ${tf.getBackend()}), tanpa server.`;
+      `Model siap. Semua diproses di browser ini (backend ${tf.getBackend()}), tanpa server.`;
   } catch (err) {
-    statusModelEl.textContent = '❌ Gagal memuat model: ' + err.message;
+    statusModelEl.textContent = 'Gagal memuat model: ' + err.message;
     statusModelEl.classList.add('status-galat');
   }
 }
@@ -305,13 +300,13 @@ tombolTutupWebcam.addEventListener('click', tutupWebcam);
 tombolPeriksa.addEventListener('click', async () => {
   if (!berkasDipilih) return;
   if (!modelTL) {
-    tampilkanStatus('Model belum siap — tunggu pesan "Kedua model siap" di atas.', true);
+    tampilkanStatus('Model belum siap, tunggu pesan "Model siap" di atas.', true);
     return;
   }
 
   tombolPeriksa.disabled = true;
   hasilEl.innerHTML = '';
-  tampilkanStatus('🔍 Memeriksa kesegaran…');
+  tampilkanStatus('Memeriksa kesegaran…');
 
   try {
     const hasil = {};
@@ -319,14 +314,8 @@ tombolPeriksa.addEventListener('click', async () => {
     const pTL = await probaDariBerkas(berkasDipilih, modelTL);
     hasil.tl = bungkusHasil(pTL.probas, pTL.waktu_ms);
 
-    if (modelViT) {
-      const pVit = await probaDariBerkas(berkasDipilih, modelViT);
-      hasil.vit = bungkusHasil(pVit.probas, pVit.waktu_ms);
-      hasil.kesepakatan = hasil.tl.indeks === hasil.vit.indeks;
-    }
-
     tampilkanStatus('');
-    renderHasil({ ok: true, mode: modelViT ? 'compare' : 'single', hasil, catatan: null });
+    renderHasil({ ok: true, mode: 'single', hasil, catatan: null });
   } catch (err) {
     tampilkanStatus('Gambar tidak bisa dibaca: ' + err.message + ' Coba format JPG atau PNG.', true);
   } finally {
@@ -343,50 +332,37 @@ function renderHasil(data) {
   const emoji = document.createElement('span');
   emoji.className = 'emoji-putusan';
   emoji.setAttribute('aria-hidden', 'true');
-  // icon buah dari kelas dataset (apel) + wajah reaksi sebagai pembeda segar/busuk
+  // icon buah dari kelas dataset (apel)
   const ikonBuah = document.createElement('img');
   ikonBuah.src = 'icons/apple.svg';
   ikonBuah.alt = '';
-  emoji.append(ikonBuah, ` ${utama.label === 'segar' ? '😋' : '🤢'}`);
+  emoji.append(ikonBuah);
   const label = document.createElement('span');
   label.className = 'label-putusan';
   label.textContent = utama.label === 'segar' ? 'SEGAR ✓' : 'BUSUK ✗';
   const sub = document.createElement('div');
   sub.className = 'sub-putusan';
-  sub.textContent = `Model utama Transfer Learning MobileNetV2 · keyakinan ${formatPersen(utama.keyakinan)}`;
+  sub.textContent = `Keyakinan ${formatPersen(utama.keyakinan)}`;
   putusan.append(emoji, label, sub);
 
   hasilEl.append(putusan);
 
+  // rincian keyakinan per kelas
   const grid = document.createElement('div');
   grid.className = 'grid-hasil';
-  grid.append(kartuModel('Transfer Learning MobileNetV2', 'utama', hasil.tl));
-  if (hasil.vit) grid.append(kartuModel('Vision Transformer (dari nol)', 'vit', hasil.vit));
-
-  if (hasil.vit) {
-    const badge = document.createElement('div');
-    const sepakat = hasil.kesepakatan;
-    badge.className = `badge-kesepakatan ${sepakat ? 'setuju' : 'beda'}`;
-    badge.textContent = sepakat
-      ? '✓ Kedua model sepakat'
-      : '✗ Kedua model BEDA pendapat — lihat tab "Perbandingan Model"';
-    grid.append(badge);
-  }
+  grid.append(kartuModel('Keyakinan per kelas', hasil.tl));
 
   hasilEl.append(grid);
 }
 
-function kartuModel(judul, jenis, h) {
+function kartuModel(judul, h) {
   const kartu = document.createElement('div');
   kartu.className = 'kartu-model';
 
   const h4 = document.createElement('h4');
   const spanJudul = document.createElement('span');
   spanJudul.textContent = judul;
-  const tag = document.createElement('span');
-  tag.className = 'tag-banding' + (jenis === 'vit' ? ' tag-vit' : '');
-  tag.textContent = jenis === 'utama' ? 'utama' : 'banding';
-  h4.append(spanJudul, tag);
+  h4.append(spanJudul);
   kartu.append(h4);
 
   for (const kelas of ['busuk', 'segar']) {
@@ -415,7 +391,7 @@ function kartuModel(judul, jenis, h) {
 
   const waktu = document.createElement('div');
   waktu.className = 'baris-waktu';
-  waktu.textContent = `⏱ ${formatMs(h.waktu_ms)} · keyakinan ${formatPersen(h.keyakinan)}`;
+  waktu.textContent = `Waktu proses ${formatMs(h.waktu_ms)}`;
   kartu.append(waktu);
 
   return kartu;

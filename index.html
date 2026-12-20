@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="FreshCheck — klasifikasi kesegaran buah (segar/busuk) dengan deep learning, dijalankan sepenuhnya di browser tanpa server.">
-  <title>FreshCheck — Klasifikasi Kesegaran Buah (Offline)</title>
+  <meta name="description" content="Cek apakah buah segar atau busuk cukup dari satu foto. AI berjalan di browser, foto tidak dikirim ke internet.">
+  <title>FreshCheck: Cek Kesegaran Buah</title>
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="icons/apple.svg">
 </head>
@@ -12,7 +12,7 @@
 
 <header class="kepala">
   <div class="hero">
-    <!-- buah dekoratif mengapung (murni hiasan) — hanya 4 kelas dataset -->
+    <!-- buah dekoratif mengapung (murni hiasan), hanya 4 kelas dataset -->
     <div class="hero-buah" aria-hidden="true">
       <img class="buah b1" src="icons/apple.svg" alt="">
       <img class="buah b2" src="icons/banana.svg" alt="">
@@ -29,22 +29,20 @@
         </span>
         <div>
           <h1>FreshCheck</h1>
-          <p class="subjudul">Klasifikasi kesegaran buah — apel, jeruk, pisang, tomat</p>
+          <p class="subjudul">Klasifikasi kesegaran buah: apel, jeruk, pisang, tomat</p>
         </div>
       </div>
       <div class="badge-model">
-        <span class="chip chip-utama" title="Model utama — Transfer Learning MobileNetV2 (Tugas 5)">🚀 Model utama: Transfer Learning · 98,43%</span>
-        <span class="chip" id="chip-vit" title="Vision Transformer dari nol (Tugas 6) — aktif untuk perbandingan">🤖 ViT · 97,67% · mode banding</span>
-        <span class="chip" title="Halaman ini dibuka langsung dari berkas — inferensi berjalan di browser (TensorFlow.js), tanpa server">⚡ 100% offline · tanpa server</span>
+        <span class="chip chip-utama" title="Akurasi model pada ribuan foto uji buah">Akurasi 98,43%</span>
+        <span class="chip" title="Semua diproses di browser, tanpa server">100% offline · tanpa server</span>
       </div>
     </div>
   </div>
 </header>
 
 <nav class="navigasi" role="tablist" aria-label="Navigasi utama">
-  <button role="tab" id="tab-tombol-prediksi" aria-controls="tab-prediksi" aria-selected="true"><span class="tab-emoji" aria-hidden="true">🔍</span>Periksa Buah</button>
-  <button role="tab" id="tab-tombol-banding" aria-controls="tab-perbandingan" aria-selected="false" tabindex="-1"><span class="tab-emoji" aria-hidden="true">📊</span>Perbandingan Model</button>
-  <button role="tab" id="tab-tombol-tentang" aria-controls="tab-tentang" aria-selected="false" tabindex="-1"><span class="tab-emoji" aria-hidden="true">🌿</span>Tentang</button>
+  <button role="tab" id="tab-tombol-prediksi" aria-controls="tab-prediksi" aria-selected="true">Periksa Buah</button>
+  <button role="tab" id="tab-tombol-tentang" aria-controls="tab-tentang" aria-selected="false" tabindex="-1">Tentang</button>
 </nav>
 
 <main>
@@ -55,14 +53,14 @@
     <div class="kartu">
       <h2><img class="h2-emoji" src="icons/apple.svg" alt="" aria-hidden="true">Unggah foto buah</h2>
       <p class="petunjuk">Ambil atau pilih satu foto buah, lalu tekan <strong>Periksa Kesegaran</strong>.
-        Seluruh proses berjalan di browser ini — foto tidak dikirim ke internet, tidak ada server yang diperlukan.</p>
+        Seluruh proses berjalan di browser ini, foto tidak dikirim ke internet.</p>
 
-      <div id="status-model" class="status" role="status" aria-live="polite">⏳ Memuat model…</div>
+      <div id="status-model" class="status" role="status" aria-live="polite">Memuat model…</div>
 
       <div class="langkah" aria-hidden="true">
-        <span class="langkah-item"><span class="langkah-no">1</span>📷 Unggah foto</span>
+        <span class="langkah-item"><span class="langkah-no">1</span>Unggah foto</span>
         <span class="langkah-panah">→</span>
-        <span class="langkah-item"><span class="langkah-no">2</span>🧠 AI menganalisis</span>
+        <span class="langkah-item"><span class="langkah-no">2</span>AI menganalisis</span>
         <span class="langkah-panah">→</span>
         <span class="langkah-item"><span class="langkah-no">3</span><img class="langkah-buah" src="icons/apple.svg" alt="">Hasil: segar / busuk</span>
       </div>
@@ -73,24 +71,24 @@
           <img src="icons/apple.svg" alt=""><img src="icons/orange.svg" alt=""><img src="icons/banana.svg" alt=""><img src="icons/tomato.svg" alt="">
         </span>
         <span class="dropzone-teks"><strong>Klik untuk memilih berkas</strong> atau seret &amp; lepas gambar ke sini</span>
-        <span class="dropzone-format">JPG · PNG · BMP · WEBP — maks 8 MB</span>
+        <span class="dropzone-format">JPG · PNG · BMP · WEBP · maks 8 MB</span>
       </label>
 
       <input type="file" id="input-file" accept="image/*" hidden>
       <input type="file" id="input-kamera" accept="image/*" capture="environment" hidden>
 
       <div class="tombol-berkas">
-        <button type="button" class="tombol tombol-sekunder" id="tombol-pilih">📁 Pilih Berkas</button>
-        <button type="button" class="tombol tombol-sekunder" id="tombol-kamera">📷 Ambil Foto (Kamera HP)</button>
-        <button type="button" class="tombol tombol-sekunder" id="tombol-webcam">🎥 Webcam (Laptop)</button>
+        <button type="button" class="tombol tombol-sekunder" id="tombol-pilih">Pilih Berkas</button>
+        <button type="button" class="tombol tombol-sekunder" id="tombol-kamera">Ambil Foto (Kamera HP)</button>
+        <button type="button" class="tombol tombol-sekunder" id="tombol-webcam">Webcam (Laptop)</button>
       </div>
 
       <!-- panel webcam live (getUserMedia, hanya konteks aman) -->
       <div class="panel-webcam" id="panel-webcam" hidden>
         <video id="video-webcam" autoplay playsinline muted></video>
         <div class="webcam-aksi">
-          <button type="button" class="tombol tombol-jepret" id="tombol-jepret">📸 Jepret</button>
-          <button type="button" class="tombol tombol-sekunder" id="tombol-tutup-webcam">✕ Tutup</button>
+          <button type="button" class="tombol tombol-jepret" id="tombol-jepret">Jepret</button>
+          <button type="button" class="tombol tombol-sekunder" id="tombol-tutup-webcam">Tutup</button>
         </div>
         <p class="webcam-galat" id="webcam-galat" role="status" aria-live="polite"></p>
       </div>
@@ -104,7 +102,7 @@
         </div>
       </div>
 
-      <button type="button" class="tombol tombol-utama" id="tombol-periksa" disabled>🔍 Periksa Kesegaran</button>
+      <button type="button" class="tombol tombol-utama" id="tombol-periksa" disabled>Periksa Kesegaran</button>
 
       <div id="status" class="status" role="status" aria-live="polite"></div>
       <div id="hasil" aria-live="polite"></div>
@@ -112,122 +110,36 @@
 
   </section>
 
-  <!-- ================= TAB 2: PERBANDINGAN MODEL ================= -->
-  <section id="tab-perbandingan" role="tabpanel" aria-labelledby="tab-tombol-banding" hidden>
-
-    <div class="kartu">
-      <h2><span class="h2-emoji" aria-hidden="true">📊</span>Perbandingan hasil eksperimen (Tugas 3-6)</h2>
-      <p class="petunjuk">Semua angka diukur pada <strong>test set resmi</strong> yang sama (3.129 gambar,
-        split 70/15/15 stratified, seed 42) dengan protokol bobot epoch terakhir.</p>
-
-      <div class="gulir-x">
-        <table class="tabel-banding">
-          <thead>
-            <tr>
-              <th scope="col">Model</th>
-              <th scope="col">Val Acc</th>
-              <th scope="col">Test Acc</th>
-              <th scope="col">F1 (weighted)</th>
-              <th scope="col">Salah</th>
-              <th scope="col">Waktu Latih</th>
-              <th scope="col">Parameter</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th scope="row"><span class="emoji-model" aria-hidden="true">🧱</span> Baseline CNN <small>(Tugas 3)</small></th>
-              <td>95,30%</td><td>95,91%</td><td>95,91%</td><td>128 / 3.129</td><td>4,6 mnt</td><td>7.392.578</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="emoji-model" aria-hidden="true">🌀</span> CNN + Augmentation <small>(Tugas 4, terbaik CNN)</small></th>
-              <td>96,99%</td><td>96,48%</td><td>96,48%</td><td>110 / 3.129</td><td>6,0 mnt</td><td>7.392.578</td>
-            </tr>
-            <tr class="baris-terbaik">
-              <th scope="row"><span class="emoji-model" aria-hidden="true">🏆</span> Transfer Learning MobileNetV2 <small>(Tugas 5)</small></th>
-              <td>98,47%</td><td><strong>98,43%</strong></td><td>98,43%</td><td>49 / 3.129</td><td>≈15 mnt</td><td>2.260.546</td>
-            </tr>
-            <tr>
-              <th scope="row"><span class="emoji-model" aria-hidden="true">🤖</span> ViT dari nol <small>(Tugas 6)</small></th>
-              <td>97,44%</td><td>97,67%</td><td>97,67%</td><td>73 / 3.129</td><td>34,9 mnt</td><td>2.855.618</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3><span class="h3-emoji" aria-hidden="true">📈</span>Test accuracy (skala mulai 90%)</h3>
-      <div class="chart" role="img" aria-label="Diagram batang test accuracy: Baseline CNN 95,91%, CNN plus Augmentation 96,48%, Transfer Learning 98,43% (tertinggi), ViT 97,67%">
-        <div class="baris-chart"><span class="label-chart"><span aria-hidden="true">🧱</span> Baseline CNN</span>
-          <div class="rel-chart"><div class="isi-chart" style="width:59.1%">95,91%</div></div></div>
-        <div class="baris-chart"><span class="label-chart"><span aria-hidden="true">🌀</span> CNN + Aug</span>
-          <div class="rel-chart"><div class="isi-chart" style="width:64.8%">96,48%</div></div></div>
-        <div class="baris-chart"><span class="label-chart"><span aria-hidden="true">🚀</span> Transfer Learning</span>
-          <div class="rel-chart"><div class="isi-chart isi-chart-utama" style="width:84.3%">98,43% 🏆</div></div></div>
-        <div class="baris-chart"><span class="label-chart"><span aria-hidden="true">🤖</span> ViT dari nol</span>
-          <div class="rel-chart"><div class="isi-chart isi-chart-vit" style="width:76.7%">97,67%</div></div></div>
-      </div>
-
-      <div class="kotak-kesimpulan">
-        <h3><span class="h3-emoji" aria-hidden="true">🏆</span>Kesimpulan: Transfer Learning terbaik</h3>
-        <p><strong>Transfer Learning MobileNetV2 (98,43%)</strong> dipilih sebagai model aplikasi —
-          unggul signifikan atas ViT dari nol (97,67%) berdasarkan uji McNemar exact
-          (selisih +0,77 poin, <em>p</em> = 0,024), lebih ringan (2,26 vs 2,86 juta parameter),
-          dan ±2x lebih cepat dilatih.</p>
-        <p class="nuansa">ViT tetap menarik sebagai arsitektur kedua: error-nya lebih seimbang
-          (busuk→segar 37 vs 48 pada TL — kesalahan yang lebih berbahaya) dan hasilnya jauh
-          di atas semua CNN dari nol, dengan biaya waktu latih ±5,8x lebih besar.</p>
-      </div>
-
-      <p class="catatan-kaki">*) Val loss ViT (0,2455) memakai label smoothing 0,1 sehingga punya lantai ±0,20 —
-        tidak langsung sebanding dengan val loss model lain. McNemar exact dihitung pada prediksi test set
-        yang sama antar-model.</p>
-    </div>
-
-  </section>
-
-  <!-- ================= TAB 3: TENTANG ================= -->
+  <!-- ================= TAB 2: TENTANG ================= -->
   <section id="tab-tentang" role="tabpanel" aria-labelledby="tab-tombol-tentang" hidden>
 
     <div class="kartu">
-      <h2><span class="h2-emoji" aria-hidden="true">🌿</span>Tentang FreshCheck</h2>
-      <p>FreshCheck adalah proyek klasifikasi kesegaran buah berbasis deep learning:
-        membedakan buah <strong>segar</strong> dan <strong>busuk</strong> untuk empat jenis
-        (apel, jeruk, pisang, tomat) dari foto.</p>
+      <h2><img class="h2-emoji" src="icons/apple.svg" alt="" aria-hidden="true">Tentang FreshCheck</h2>
+      <p>FreshCheck membantu menilai kesegaran buah dari satu foto. Unggah gambarnya,
+        AI di browser ini langsung memberi keputusan: <strong>segar</strong> atau <strong>busuk</strong>.</p>
 
       <div class="grid-info">
         <div class="info-blok">
-          <h3><span class="h3-emoji" aria-hidden="true">🗂️</span>Dataset</h3>
-          <p>55.322 gambar dari 4 sumber Kaggle → <strong>20.855 gambar unik</strong> setelah deduplikasi
-            perceptual-hash. 2 kelas: <code>segar</code> dan <code>busuk</code>
-            (pemetaan label: busuk = 0, segar = 1).</p>
+          <h3>Cara pakai</h3>
+          <p>Foto <strong>satu buah utuh</strong> dengan pencahayaan cukup, lalu tekan
+            <strong>Periksa Kesegaran</strong>. Bisa juga langsung memakai kamera HP
+            atau webcam laptop. Hasil muncul lengkap dengan tingkat keyakinan model.</p>
         </div>
         <div class="info-blok">
-          <h3><span class="h3-emoji" aria-hidden="true">✂️</span>Split resmi</h3>
-          <p>70/15/15 stratified (jenis buah × kelas), seed 42, tanpa kebocoran phash:
-            latih <strong>14.598</strong> / val <strong>3.128</strong> / test <strong>3.129</strong>.
-            Urutan baris test dipertahankan untuk uji McNemar antar-tugas.</p>
+          <h3>Buah yang dikenali</h3>
+          <p>Apel, jeruk, pisang, dan tomat, baik kondisi <strong>segar</strong> maupun
+            <strong>busuk</strong>. Foto jenis buah lain belum dikenali dengan andal.</p>
         </div>
         <div class="info-blok">
-          <h3><span class="h3-emoji" aria-hidden="true">⚖️</span>Protokol evaluasi</h3>
-          <p>Metrik utama dari <strong>bobot epoch terakhir</strong> (tanpa early stopping),
-            ambang konvergensi val acc 93%, batch 32, seed 42. Perbandingan antar-model
-            memakai McNemar exact pada prediksi test set yang sama.</p>
+          <h3>Privasi</h3>
+          <p>Semua diproses <strong>di browser ini</strong> tanpa server. Foto tidak
+            dikirim ke internet dan tidak disimpan di mana pun.</p>
         </div>
         <div class="info-blok">
-          <h3><span class="h3-emoji" aria-hidden="true">🤖</span>Model aplikasi ini</h3>
-          <p>Utama: <strong>Transfer Learning MobileNetV2</strong> (Tugas 5, dua tahap FE+FT,
-            224×224) — test acc <strong>98,43%</strong>. Mode banding (bila aktif):
-            <strong>ViT dari nol</strong> (Tugas 6, p16 dim192 d6 h3) — test acc 97,67%.</p>
-        </div>
-        <div class="info-blok">
-          <h3><span class="h3-emoji" aria-hidden="true">🔒</span>Privasi</h3>
-          <p>Seluruh inferensi berjalan <strong>di browser ini</strong> (TensorFlow.js) —
-            halaman dibuka langsung dari berkas tanpa server. Foto yang dipilih
-            <strong>tidak disimpan</strong> dan <strong>tidak dikirim ke internet</strong>.</p>
-        </div>
-        <div class="info-blok">
-          <h3><span class="h3-emoji" aria-hidden="true">✍️</span>Penulis</h3>
-          <p>Nadine Riskia Windi Paramita · 23106050022<br>
-            Mata kuliah Visi Komputer — seri Tugas 2 (EDA) sampai Tugas 6 (Vision Transformer).</p>
+          <h3>Akurasi dan batasan</h3>
+          <p>Model teruji pada ribuan foto buah dengan akurasi sekitar <strong>98%</strong>.
+            Meski begitu hasil prediksi bisa keliru. Tetap gunakan pancaindra Anda,
+            jangan jadikan hasil ini satu-satunya acuan.</p>
         </div>
       </div>
     </div>
@@ -238,13 +150,12 @@
 
 <footer class="kaki">
   <span class="kaki-buah" aria-hidden="true"><img src="icons/apple.svg" alt=""><img src="icons/orange.svg" alt=""><img src="icons/banana.svg" alt=""><img src="icons/tomato.svg" alt=""></span><br>
-  FreshCheck — versi offline tanpa server · TensorFlow.js di browser (model dikonversi dari bobot notebook, terverifikasi identik)
+  FreshCheck berjalan sepenuhnya di browser, tanpa server · dibuat oleh Nadine Riskia Windi Paramita
 </footer>
 
-<!-- urutan penting: pustaka → bobot model → logika UI -->
+<!-- urutan penting: pustaka, lalu bobot model, lalu logika UI -->
 <script src="lib/tf.min.js"></script>
 <script src="model_tl.js"></script>
-<script src="model_vit.js"></script>
 <script src="app_offline.js"></script>
 </body>
 </html>
