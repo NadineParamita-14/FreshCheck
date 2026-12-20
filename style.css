@@ -84,15 +84,9 @@ img.h2-emoji, img.h3-emoji { width: 1.25em; height: 1.25em; }
 }
 .merek { display: flex; align-items: center; gap: 0.7rem; }
 .logo {
-  display: grid;
-  place-items: center;
-  width: 54px; height: 54px;
-  border-radius: 17px;
-  background: #ffffff;
-  border: 3px solid #ff922b;
-  color: #e8590c;
+  width: 56px; height: 56px;
   flex: none;
-  box-shadow: 0 4px 0 rgba(232, 89, 12, 0.35);
+  filter: drop-shadow(0 4px 6px rgba(120, 60, 0, 0.3));
   transform: rotate(-6deg);
 }
 .subjudul { margin: 0; color: rgba(92, 46, 0, 0.85); font-size: 0.9rem; font-weight: 600; }
